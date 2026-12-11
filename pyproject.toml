@@ -1,0 +1,51 @@
+[project]
+name = "sarcasmthinking"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic-ai-slim[openai,openrouter]>=2.68.0",
+    "python-dotenv>=1.2.4",
+    "tqdm>=4.70.1",
+    "typer>=0.29.0",
+    "xgboost>=3.4.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["Src"]
+sources = ["Src"]
+dev-mode-dirs = ["Src"]
+
+[tool.uv]
+compile-bytecode = false
+
+[tool.ruff]
+src = ["Src"]
+line-length = 80
+
+[tool.ruff.lint]
+extend-select = ["E501"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["typer.Option", "typer.Argument"]
+
+[tool.pyrefly]
+search-path = [".", "Src"]
+preset = "strict"
+
+[tool.pytest.ini_options]
+python_files = ["*Cases.py"]
+python_classes = ["*Cases"]
+python_functions = ["test*"]
+pythonpath = [".", "Src"]
+addopts = "-p no:cacheprovider -p Tests.Fixtures"
+
+[dependency-groups]
+dev = [
+    "pyrefly>=1.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.4",
+]
